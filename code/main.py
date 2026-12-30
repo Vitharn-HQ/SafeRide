@@ -4,6 +4,14 @@ import time
 
 app = FastAPI(title="SafeRide Safety API")
 
+from fastapi.responses import JSONResponse
+@app.middleware("http")
+async def review_only_guard(request, call_next):
+    if request.method not in {"GET", "HEAD", "OPTIONS"}:
+        return JSONResponse({"detail": "Research prototype: interactive actions are disabled; no real-world processing."}, status_code=503)
+    return await call_next(request)
+
+
 @app.get("/telemetry")
 async def get_telemetry():
     # Simulate driver status
@@ -24,4 +32,4 @@ async def get_telemetry():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8015)
+    uvicorn.run(app, host="127.0.0.1", port=8015)

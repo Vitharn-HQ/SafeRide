@@ -1,4 +1,7 @@
 # SafeRide | AI Driver Safety
+
+> **Research prototype — not production ready.** Random/static driver telemetry and placeholder warning presentation; no camera, fatigue model, or vehicle safety system. Never use while driving. Demonstration only; not a production service. Original feature descriptions below are aspirations rather than verified capabilities. See [audit notes](docs/AUDIT-2026-12-30.md).
+
 > A Vitarn-HQ Project Factory Production
 
 ![Automotive Dashboard](https://img.shields.io/badge/UI-Automotive_Pro-red)
